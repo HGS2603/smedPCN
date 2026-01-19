@@ -1,0 +1,31 @@
+:root{
+  --bg:#0b1220; --card:#0f1a2e; --text:#e7eefc; --muted:#9fb2d1; --line:rgba(255,255,255,.10);
+  --accent:#6ee7ff; --ok:#30d158; --err:#ff453a; --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial;background:var(--bg);color:var(--text)}
+.top{position:sticky;top:0;display:flex;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(11,18,32,.92);backdrop-filter:blur(8px)}
+.title{font-weight:900}
+.sub{font-size:12px;color:var(--muted)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:900px){.grid{grid-template-columns:1.15fr .85fr}}
+.grid2{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:650px){.grid2{grid-template-columns:1fr 1fr}}
+.grid3{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:650px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 6px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#101f39;color:var(--text);outline:none}
+textarea{min-height:70px;resize:vertical}
+.btn{margin-top:10px;width:100%;padding:10px 12px;border-radius:12px;border:0;background:var(--accent);color:#001018;font-weight:900;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.hidden{display:none}
+.hint{margin-top:10px;font-size:12px;color:var(--muted)}
+.pill{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--muted)}
+.dot.ok{background:var(--ok)} .dot.err{background:var(--err)}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;background:#0f1a2e;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:none}
+details{border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow:hidden}
+summary{cursor:pointer;padding:10px 12px;border-bottom:1px solid var(--line);user-select:none}
+.unitBody{padding:10px 12px}

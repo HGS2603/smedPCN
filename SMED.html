@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bitácora SMED – Impresión</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <div class="title">Bitácora SMED – Impresión</div>
+      <div class="sub">GitHub Pages (frontend) · Google Sheets (BD)</div>
+    </div>
+    <div class="pill"><span id="dot" class="dot"></span><span id="statusTxt">Sin sesión</span></div>
+  </header>
+
+  <main class="wrap">
+    <section id="loginBox" class="card">
+      <h3>Iniciar sesión</h3>
+      <div class="grid2">
+        <div>
+          <label>Usuario</label>
+          <input id="user" autocomplete="username" />
+        </div>
+        <div>
+          <label>Contraseña</label>
+          <input id="pass" type="password" autocomplete="current-password" />
+        </div>
+      </div>
+      <button class="btn" id="btnLogin">Entrar</button>
+      <div class="hint">Tu API (Apps Script) valida usuarios contra CAT_USUARIOS.</div>
+    </section>
+
+    <section id="appBox" class="hidden">
+      <form id="frm" class="grid">
+        <section class="card">
+          <h3>Cabecera</h3>
+
+          <div class="grid2">
+            <div>
+              <label>SKU *</label>
+              <input name="sku" id="sku" list="dl_sku" required autocomplete="off" />
+              <datalist id="dl_sku"></datalist>
+            </div>
+            <div>
+              <label>Máquina *</label>
+              <select name="maquina_id" id="maquina" required></select>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div>
+              <label>Cliente</label>
+              <input name="cliente_id" id="cliente_id" />
+            </div>
+            <div>
+              <label>Tipo material</label>
+              <input name="mat_tipo_id" />
+            </div>
+          </div>
+
+          <div class="grid3">
+            <div><label>Ancho</label><input name="mat_ancho" inputmode="decimal" /></div>
+            <div><label>Calibre</label><input name="mat_cal" inputmode="decimal" /></div>
+            <div><label>Diámetro</label><input name="diametro" inputmode="decimal" /></div>
+          </div>
+
+          <div class="grid3">
+            <div><label>Repeticiones</label><input name="repeticiones" inputmode="numeric" /></div>
+            <div><label>Vel crucero</label><input name="vel_crucero" inputmode="decimal" /></div>
+            <div><label>Fecha</label><input name="fecha_cambio" type="date" /></div>
+          </div>
+
+          <div class="grid2">
+            <div><label>Inicio *</label><input name="inicio_hora" type="datetime-local" required /></div>
+            <div><label>Fin</label><input name="final_hora" type="datetime-local" /></div>
+          </div>
+
+          <div>
+            <label>Comentarios setup</label>
+            <textarea name="comentarios_setup"></textarea>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Acciones</h3>
+          <button class="btn" id="btnSave" type="submit">Guardar</button>
+          <button class="btn ghost" id="btnSync" type="button">Sincronizar cola</button>
+          <button class="btn ghost" id="btnLogout" type="button">Cerrar sesión</button>
+          <div class="hint" id="queueInfo">Cola offline: 0</div>
+        </section>
+      </form>
+
+      <section class="card" style="margin-top:14px">
+        <h3>Unidades u1–u8</h3>
+        <div id="units"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
