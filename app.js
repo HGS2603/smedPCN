@@ -1,5 +1,5 @@
 // ===== CONFIG =====
-const API_URL = "https://script.google.com/macros/s/AKfycbyEBZbuABs5g9TJl4E08Qkmop4GPEXuWNqm9gRnzR3EfV7nve_lLpxhSgMeqZPDQFM6/exec";
+const API_URL = "https://smed-proxy.h-garay.workers.dev";
 
 // ===== Storage =====
 const TOKEN_KEY = "smed_token_v1";
